@@ -3,7 +3,7 @@ import { LIGHT, DARK, VENDOR_TOKENS, type ThemeTokens } from "./tokens";
 
 type ThemeName = "light" | "dark";
 
-const STORAGE_KEY = "az104-theme";
+const STORAGE_KEY = "certification-simulator-theme";
 
 interface ThemeContextValue {
   theme: ThemeName;

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 
-const STORAGE_KEY = "az104-question-font-size";
+const STORAGE_KEY = "certification-simulator-question-font-size";
 
 /** In px. Sotto 14 la domanda non si distinguerebbe dal testo delle opzioni. */
 export const QUESTION_FONT_SIZE_MIN = 14;

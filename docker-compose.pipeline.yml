@@ -1,10 +1,10 @@
-# Nome diverso da quello del compose principale (az-104-simulator): il teardown fa `down -v`,
+# Nome diverso da quello del compose principale (certification-simulator): il teardown fa `down -v`,
 # che con lo stesso nome cancellerebbe il volume del database e lo storico delle sessioni.
-name: az-104-simulator-pipeline
+name: certification-simulator-pipeline
 
 services:
   build:
-    container_name: az-104-simulator-pipeline
+    container_name: certification-simulator-pipeline
     tty: true
     build:
       context: .
@@ -12,7 +12,7 @@ services:
     volumes:
       - .:/work
       # node_modules in un volume anonimo, cosi' npm ci non lo scrive sull'host.
-      - /work/src/AZ-104.Simulator.Web/node_modules
+      - /work/src/Certification.Simulator.Web/node_modules
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=simulator_tests;Username=simulator;Password=simulator
     depends_on:

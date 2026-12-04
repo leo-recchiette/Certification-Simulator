@@ -1,6 +1,6 @@
-CONTAINER = az-104-simulator-pipeline
-SLN = AZ-104.Simulator.sln
-FE = /work/src/AZ-104.Simulator.Web
+CONTAINER = certification-simulator-pipeline
+SLN = Certification.Simulator.sln
+FE = /work/src/Certification.Simulator.Web
 
 .PHONY: setup build test teardown
 

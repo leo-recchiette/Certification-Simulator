@@ -2,11 +2,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY src/AZ-104.Simulator.Api/AZ-104.Simulator.Api.csproj src/AZ-104.Simulator.Api/
-RUN dotnet restore src/AZ-104.Simulator.Api/AZ-104.Simulator.Api.csproj
+COPY src/Certification.Simulator.Api/Certification.Simulator.Api.csproj src/Certification.Simulator.Api/
+RUN dotnet restore src/Certification.Simulator.Api/Certification.Simulator.Api.csproj
 
-COPY src/AZ-104.Simulator.Api/ src/AZ-104.Simulator.Api/
-RUN dotnet publish src/AZ-104.Simulator.Api/AZ-104.Simulator.Api.csproj -c Release -o /app --no-restore
+COPY src/Certification.Simulator.Api/ src/Certification.Simulator.Api/
+RUN dotnet publish src/Certification.Simulator.Api/Certification.Simulator.Api.csproj -c Release -o /app --no-restore
 
 # Screenshot delle domande, serviti su /images/<certificazione>/<file>: uno zip per certificazione, in
 # dataset/<vendor>/<certificazione>/images.zip, che puo' anche mancare. Accanto, badge.png (anche lui
@@ -33,4 +33,4 @@ COPY --from=build /app .
 COPY --from=build /images/ /app/wwwroot/images/
 
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "AZ-104.Simulator.Api.dll"]
+ENTRYPOINT ["dotnet", "Certification.Simulator.Api.dll"]

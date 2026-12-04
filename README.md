@@ -58,21 +58,21 @@ questions you saved to study later together with the ones you got wrong.
 ## Project layout
 
 ```
-AZ-104.Simulator.sln               .NET solution (API + tests)
+Certification.Simulator.sln               .NET solution (API + tests)
 src/
-  AZ-104.Simulator.Api/            .NET Web API
-  AZ-104.Simulator.Web/            React + TypeScript frontend
-  AZ-104.Simulator.Importer/       question bank importer (Python)
+  Certification.Simulator.Api/            .NET Web API
+  Certification.Simulator.Web/            React + TypeScript frontend
+  Certification.Simulator.Importer/       question bank importer (Python)
 tests/
-  AZ-104.Simulator.Api.Tests/      API unit tests
-db/                                SQL schema
-dataset/<vendor>/<certification>/  source data, one folder per certification (dataset/microsoft/az-104/,
-                                     dataset/hashicorp/terraform-associate-004/):
-                                     questions.json, certificationSettings.json (code, name, exam question count, time limit),
-                                     questions.md (human-readable version), images.zip (exhibits),
-                                     badge.png (optional, served at /images/<certification>/badge.png).
-                                     The folder name is the certification id stored with its questions
-docs/screenshots/                  the images in this README
+  Certification.Simulator.Api.Tests/      API unit tests
+db/                                       SQL schema
+dataset/<vendor>/<certification>/         source data, one folder per certification (dataset/microsoft/az-104/,
+                                            dataset/hashicorp/terraform-associate-004/):
+                                            questions.json, certificationSettings.json (code, name, exam question count, time limit),
+                                            questions.md (human-readable version), images.zip (exhibits),
+                                            badge.png (optional, served at /images/<certification>/badge.png).
+                                            The folder name is the certification id stored with its questions
+docs/screenshots/                         the images in this README
 docker-compose.yml
 ```
 
@@ -147,13 +147,13 @@ questions back. If `docker rmi` refuses because a stopped container still uses t
 ## Tests
 
 ```bash
-dotnet test AZ-104.Simulator.sln
+dotnet test Certification.Simulator.sln
 ```
 
 Two test projects:
 
-- `tests/AZ-104.Simulator.Api.Tests` — unit tests: the repositories are substituted, no database needed.
-- `tests/AZ-104.Simulator.Api.IntegrationTests` — the API is started in memory (`WebApplicationFactory`) and called
+- `tests/Certification.Simulator.Api.Tests` — unit tests: the repositories are substituted, no database needed.
+- `tests/Certification.Simulator.Api.IntegrationTests` — the API is started in memory (`WebApplicationFactory`) and called
   over HTTP, route by route, against a real Postgres seeded with a small question bank (`Data/seed.sql`). Responses
   are compared with approved [Verify](https://github.com/VerifyTests/Verify) snapshots, the `*.verified.txt` files
   next to the tests: when a response changes on purpose, review the `*.received.txt` Verify writes and rename it
@@ -175,7 +175,7 @@ GitHub Actions runs the same Makefile targets.
 | File | What it does |
 |---|---|
 | `pipeline.dockerfile` | build image: .NET 10 SDK on Alpine, plus Node and npm |
-| `docker-compose.pipeline.yml` | starts the build container `az-104-simulator-pipeline`, with the repo mounted on `/work`, and a throwaway Postgres (`simulator_tests`, no published port) for the integration tests |
+| `docker-compose.pipeline.yml` | starts the build container `certification-simulator-pipeline`, with the repo mounted on `/work`, and a throwaway Postgres (`simulator_tests`, no published port) for the integration tests |
 | `Makefile` | pipeline targets, each one runs commands in the container: `build` compiles the backend and builds the frontend, `test` runs the .NET unit and integration tests and the frontend lint |
 | `.github/workflows/ci.yml` | GitHub Actions pipeline, on every push and pull request: `setup` → `build` → `test` (no `teardown`: the GitHub machine is destroyed at the end of the run) |
 

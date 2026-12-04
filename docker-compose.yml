@@ -1,4 +1,4 @@
-name: az-104-simulator
+name: certification-simulator
 
 services:
   db:
@@ -24,9 +24,9 @@ services:
   importer:
     build:
       context: .
-      dockerfile: src/AZ-104.Simulator.Importer/Dockerfile
-    image: az-104-questions-importer
-    container_name: az-104-questions-importer
+      dockerfile: src/Certification.Simulator.Importer/Dockerfile
+    image: certification-simulator-importer
+    container_name: certification-simulator-importer
     profiles: ["setup"]
     environment:
       DATABASE_URL: postgresql://simulator:simulator@db:5432/simulator
@@ -38,9 +38,9 @@ services:
   api:
     build:
       context: .
-      dockerfile: src/AZ-104.Simulator.Api/Dockerfile
-    image: az-104-simulator-api
-    container_name: az-104-simulator-api
+      dockerfile: src/Certification.Simulator.Api/Dockerfile
+    image: certification-simulator-api
+    container_name: certification-simulator-api
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=simulator;Username=simulator;Password=simulator
       ASPNETCORE_ENVIRONMENT: Development
@@ -53,14 +53,14 @@ services:
 
   web:
     build:
-      context: ./src/AZ-104.Simulator.Web
+      context: ./src/Certification.Simulator.Web
       dockerfile: Dockerfile
-    image: az-104-simulator-web
-    container_name: az-104-simulator-web
+    image: certification-simulator-web
+    container_name: certification-simulator-web
     environment:
       VITE_API_BASE_URL: http://localhost:5080
     volumes:
-      - ./src/AZ-104.Simulator.Web:/app
+      - ./src/Certification.Simulator.Web:/app
       - web_node_modules:/app/node_modules
     ports:
       - "5173:5173"

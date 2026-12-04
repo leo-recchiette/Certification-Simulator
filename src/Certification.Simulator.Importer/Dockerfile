@@ -13,10 +13,10 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-COPY src/AZ-104.Simulator.Importer/requirements.txt ./
+COPY src/Certification.Simulator.Importer/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY src/AZ-104.Simulator.Importer/import_questions.py ./
+COPY src/Certification.Simulator.Importer/import_questions.py ./
 COPY --from=dataset /dataset/ /data/
 
 ENTRYPOINT ["python", "import_questions.py"]
